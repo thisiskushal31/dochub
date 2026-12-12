@@ -1,8 +1,8 @@
 # Core Docker and Kubernetes scenarios, worked
 
-[← Scenario bank](./Docker_Kubernetes_Scenario_Bank.md) · [← Containerization deep dive](../README.md)
+[← Scenario bank](./Docker_Kubernetes_Scenario_Bank.md) · [Docker answers](./Docker_Answer_Bank.md) · [Kubernetes answers](./Kubernetes_Answer_Bank.md) · [← Containerization deep dive](../README.md)
 
-The [scenario bank](./Docker_Kubernetes_Scenario_Bank.md) is the numbered drill list (1,639). This file is the first coverage pass: the incident shapes those numbers repeat, written out so you can answer them instead of only reading them.
+The [scenario bank](./Docker_Kubernetes_Scenario_Bank.md) is the numbered drill list (1,639). Per-question answers are in the [Docker](./Docker_Answer_Bank.md) and [Kubernetes](./Kubernetes_Answer_Bank.md) answer banks. This file is the first coverage pass: the incident shapes those numbers repeat, written out so you can answer them instead of only reading them.
 
 Every answer below uses the same loop:
 
@@ -73,7 +73,7 @@ No memory limit means one leak is the host's problem. The host OOM killer can ta
 
 The trap: `/proc/meminfo` and `os.cpu_count()` describe the host, not the cgroup. A JVM or a runtime that sizes its heap from the host will request tens of gigabytes inside a 512Mi limit and die immediately. The limit has to be read from the cgroup (`memory.max`), or the runtime flag has to be set explicitly (`-Xmx`).
 
-On cgroup v2 the files live under the container's scope: `memory.max`, `memory.high` (the soft reservation), `cpu.max`, `pids.max`. `pids.max` is what contains a fork bomb. Disk fill is usually `overlay2` or json-file logs with no rotation, not "Docker is huge." Rotate logs (`max-size`, `max-file`) before you `docker system prune -a` on a machine that is serving traffic.
+On cgroup v2 the files live under the container's scope: `memory.max` (the hard kill), `memory.low` (Docker's `--memory-reservation`; this is not `memory.high`), `cpu.max`, `pids.max`. `pids.max` is what contains a fork bomb. Disk fill is usually `overlay2` or json-file logs with no rotation, not "Docker is huge." Rotate logs (`max-size`, `max-file`) before you `docker system prune -a` on a machine that is serving traffic.
 
 Guard: set the limit, set the runtime's own heap below it, and alert on OOMKilled rather than on host memory alone.
 

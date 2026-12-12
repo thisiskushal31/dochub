@@ -28,6 +28,7 @@ Work a section until the answers feel repetitive, then move. Sections near the t
 |---|---|
 | Scenarios in this file | **1639** |
 | Where to start | [Core scenarios, worked](./Core_Scenarios_Worked.md) — the patterns the bank drills, written out in full |
+| Answer banks | [Docker answers](./Docker_Answer_Bank.md) (336) · [Kubernetes answers](./Kubernetes_Answer_Bank.md) (1,303) |
 | Docker notes | [Runtimes/Docker](../Runtimes/Docker/README.md) |
 | Kubernetes notes | [Orchestration/Kubernetes](../Orchestration/Kubernetes/README.md) |
 
